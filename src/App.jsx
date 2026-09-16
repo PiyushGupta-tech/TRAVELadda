@@ -5,7 +5,7 @@ import Home from './pages/Home'
 import FlightResults from './pages/FlightResults'
 import Checkout, { Confirmation } from './pages/Checkout'
 import { HotelsHome, HotelResults, HotelDetails } from './pages/Hotels'
-import { VisaPage, HolidaysPage, HolidayDetails, BusPage, BusResults, CruisePage, CabsPage, ForexPage, OffersPage } from './pages/Services'
+import { VisaPage, HolidaysPage, HolidayDetails, BusPage, BusResults, CruisePage, CabsPage, ForexPage, OffersPage, ExtraDeskPage } from './pages/Services'
 import { LoginPage, AccountPage, BookingsPage, SupportPage } from './pages/Account'
 import { AboutPage, FaqPage, ContactPage, LegalPage } from './pages/Company'
 
@@ -28,6 +28,7 @@ export default function App() {
             <Route path="/cruise" element={<CruisePage />} />
             <Route path="/cabs" element={<CabsPage />} />
             <Route path="/forex" element={<ForexPage />} />
+            <Route path="/desk/:slug" element={<ExtraDeskPage />} />
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/account" element={<AccountPage />} />

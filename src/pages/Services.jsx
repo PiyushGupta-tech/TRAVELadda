@@ -1,8 +1,9 @@
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
 import SearchPanel from '../SearchPanel'
 import TravelSky from '../TravelSky'
 import { HOLIDAYS, VISAS, CRUISES, FOREX, OFFERS, CAB_TYPES } from '../data'
+import { EXTRA_DESKS } from '../ExtraBar'
 import { useApp } from '../store'
 import { generateBuses, money, minutesToHm, prettyDate } from '../utils'
 
@@ -246,5 +247,37 @@ export function OffersPage() {
         </div>
       </div>
     </section>
+  )
+}
+
+export function ExtraDeskPage() {
+  const { slug } = useParams()
+  const desk = EXTRA_DESKS[slug]
+  if (!desk) return <Navigate to="/" replace />
+  return (
+    <div className="info-page">
+      <header className="info-hero">
+        <TravelSky />
+        <div className="container info-hero__inner">
+          <nav className="info-crumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span><i>/</i> {desk.title}</span>
+          </nav>
+          <p className="info-kicker">{desk.kicker}</p>
+          <h1>{desk.title}</h1>
+          <p className="lead">{desk.lead}</p>
+        </div>
+      </header>
+      <section className="section">
+        <div className="container" style={{ maxWidth: 760 }}>
+          <ul className="desk-points">
+            {desk.points.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+          <p style={{ marginTop: 22 }}>
+            <Link className="btn-primary" to="/contact">Talk to this desk</Link>
+          </p>
+        </div>
+      </section>
+    </div>
   )
 }

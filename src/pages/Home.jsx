@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import ExtraBar from '../ExtraBar'
 import SearchPanel from '../SearchPanel'
 import TravelSky from '../TravelSky'
 import { HOLIDAYS, OFFERS } from '../data'
@@ -49,6 +50,7 @@ export default function Home() {
               <span>★ 4.6 traveller rating</span>
             </div>
           </div>
+          <ExtraBar />
         </div>
       </section>
 
