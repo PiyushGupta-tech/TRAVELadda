@@ -9,13 +9,13 @@ const FAQ = [
   ['cancel', 'Open My Bookings, pick the ticket and tap Cancel. Flexi fares refund faster; Saver fares may keep a airline fee.'],
   ['visa', 'Start on the Visa tab, choose the country, upload passport + photo and pay. UAE tourist visas typically clear in 3–4 working days.'],
   ['baggage', 'Economy includes 7 kg cabin and 15 kg check-in on most domestic fares. International bags depend on the airline — it is printed on your e-ticket.'],
-  ['hello', 'Hi, I am Aero, your travel desk. Ask me about flights, hotels, visas, offers or a booking.'],
+  ['hello', 'Hi, I am Merchant, your travel desk. Ask me about flights, hotels, visas, offers or a booking.'],
 ]
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
   const [text, setText] = useState('')
-  const [log, setLog] = useState([{ who: 'bot', text: 'Hi, I am Aero. Search flights, hotels, visas and more — how can I help?' }])
+  const [log, setLog] = useState([{ who: 'bot', text: 'Hi, I am Merchant. Search flights, hotels, visas and more — how can I help?' }])
   const send = (e) => {
     e.preventDefault()
     const q = text.trim()
@@ -28,8 +28,8 @@ export function ChatWidget() {
   return (
     <div className="chat">
       {open && (
-        <div className="chat-box" role="dialog" aria-label="Aero chat">
-          <header>Aero · 24×7 assistant</header>
+        <div className="chat-box" role="dialog" aria-label="Merchant chat">
+          <header>Merchant · 24×7 assistant</header>
           <div className="chat-log">
             {log.map((m, i) => (
               <div key={i} className={`bubble ${m.who}`}>{m.text}</div>

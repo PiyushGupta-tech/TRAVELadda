@@ -1,3 +1,13 @@
+export const COMPANY = {
+  brand: 'Merchant 24/7',
+  address: '525-526, 5th Floor-Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur - 302020, Rajasthan',
+  phone: '+91 78520-08821',
+  phoneHref: 'tel:+917852008821',
+  email: 'hello@merchant247.store',
+  emailHref: 'mailto:hello@merchant247.store',
+  site: 'merchant247.store',
+}
+
 export const AIRPORTS = [
   { code: 'DEL', city: 'New Delhi', name: 'Indira Gandhi Intl', country: 'India', lat: 28.5562, lng: 77.1000 },
   { code: 'BOM', city: 'Mumbai', name: 'Chhatrapati Shivaji Maharaj Intl', country: 'India', lat: 19.0896, lng: 72.8656 },
@@ -154,17 +164,6 @@ export const CRUISES = [
   { id: 'qatar-gulf', line: 'MSC', title: 'Gulf Explorer', nights: 5, price: 54999, img: 'https://images.unsplash.com/photo-1599640842225-85d111c60e6b?auto=format&fit=crop&w=1200&q=80' },
   { id: 'med-7', line: 'Costa', title: 'Western Mediterranean', nights: 7, price: 89999, img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80' },
   { id: 'alaska', line: 'Royal Pacific', title: 'Alaska Glacier', nights: 8, price: 129999, img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80' },
-]
-
-export const FOREX = [
-  { code: 'USD', name: 'US Dollar', buy: 86.10, sell: 87.45 },
-  { code: 'EUR', name: 'Euro', buy: 93.20, sell: 95.10 },
-  { code: 'GBP', name: 'British Pound', buy: 109.40, sell: 111.80 },
-  { code: 'AED', name: 'UAE Dirham', buy: 23.35, sell: 23.95 },
-  { code: 'SAR', name: 'Saudi Riyal', buy: 22.80, sell: 23.40 },
-  { code: 'SGD', name: 'Singapore Dollar', buy: 64.10, sell: 65.70 },
-  { code: 'THB', name: 'Thai Baht', buy: 2.42, sell: 2.58 },
-  { code: 'AUD', name: 'Australian Dollar', buy: 56.20, sell: 57.90 },
 ]
 
 export const HOTEL_NAMES = [

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useApp } from '../store'
 import { money, minutesToHm, isEmail, isPhone, isUpi, cardOk, makePnr, prettyDate } from '../utils'
+import { COMPANY } from '../data'
 
 const STEPS = ['Review', 'Travellers', 'Seats', 'Pay', 'Ticket']
 
@@ -240,7 +241,7 @@ export default function Checkout() {
         <div className="checkout">
           <div className="card">
             <h3>Payment</h3>
-            <p className="meta">Simulated checkout — no real money is collected.</p>
+            <p className="meta">Charged by {COMPANY.brand}. Simulated checkout — no real money is collected.</p>
             <div className="pay-methods">
               {[['upi', 'UPI'], ['card', 'Credit / Debit'], ['net', 'Net banking'], ['wallet', 'Wallet']].map(([id, l]) => (
                 <button key={id} type="button" className={pay === id ? 'on' : ''} onClick={() => setPay(id)}>{l}</button>
@@ -264,7 +265,7 @@ export default function Checkout() {
                 <select><option>HDFC Bank</option><option>ICICI Bank</option><option>SBI</option><option>Axis Bank</option></select>
               </label>
             )}
-            {pay === 'wallet' && <p>Pay with AeroWallet balance (demo credit auto-applied).</p>}
+            {pay === 'wallet' && <p>Pay with MerchantWallet balance (demo credit auto-applied).</p>}
             {errors.pay && <p className="err">{errors.pay}</p>}
             <button className="btn-primary" type="button" style={{ marginTop: 16 }} onClick={payNow}>Pay {money(total, currency)}</button>
           </div>
@@ -314,7 +315,7 @@ export function Confirmation() {
           </ul>
           <p className="meta">Ticket sent to {booking.contact.email} · {booking.contact.phone}</p>
           <div className="barcode" />
-          <p className="meta">Demo ticket. Present a government ID at the airport. {f ? `Cabin bag ${f.cabinBag}, check-in ${f.baggage}.` : ''}</p>
+          <p className="meta">Issued by {COMPANY.brand}, {COMPANY.address}. Helpline {COMPANY.phone}. {f ? `Cabin bag ${f.cabinBag}, check-in ${f.baggage}.` : ''}</p>
           <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
             <button className="btn-primary" type="button" onClick={() => window.print()}>Print / Save PDF</button>
             <Link className="btn-outline" to="/bookings" style={{ display: 'inline-flex', alignItems: 'center' }}>My bookings</Link>

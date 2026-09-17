@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { COUNTRIES, OFFERS } from './data'
 import { todayISO, addDays } from './utils'
 
-const KEY = 'aerovista-store-v1'
+const KEY = 'merchant-store-v1'
 
 const defaultSearch = {
   product: 'flights',

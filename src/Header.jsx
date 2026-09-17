@@ -43,12 +43,6 @@ const Icon = {
       <path d="M4 13l2-5h12l2 5v5H4v-5zM7 18v2M17 18v2" />
     </svg>
   ),
-  forex: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <circle cx="12" cy="12" r="8" />
-      <path d="M12 7v10M9 9.5c1.2-1 5-.9 5 1.2s-3.8 1.6-5 2.6 3.8 2.2 5 1.2" />
-    </svg>
-  ),
 }
 
 const PRODUCTS = [
@@ -59,21 +53,12 @@ const PRODUCTS = [
   { id: 'bus', label: 'Bus', to: '/bus' },
   { id: 'cruise', label: 'Cruise', to: '/cruise' },
   { id: 'cabs', label: 'Cabs', to: '/cabs' },
-  { id: 'forex', label: 'Forex', to: '/forex' },
 ]
 
 export function Logo() {
   return (
-    <NavLink to="/" className="logo" aria-label="AeroVista Travels home">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#034e8d" />
-        <path d="M10 34l18-4 22-14 3 3-14 16 8 10-5 1-9-8-13 3-2-7z" fill="#fff" />
-        <circle cx="48" cy="18" r="4" fill="#fa3a3a" />
-      </svg>
-      <span className="word">
-        <b>aerovista</b>
-        <span>travels</span>
-      </span>
+    <NavLink to="/" className="logo" aria-label="Merchant 24/7 home">
+      <img src="/merchant-logo.png" alt="Merchant 24/7" />
     </NavLink>
   )
 }

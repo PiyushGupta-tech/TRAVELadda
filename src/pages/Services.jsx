@@ -2,7 +2,7 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { useEffect, useMemo, useState } from 'react'
 import SearchPanel from '../SearchPanel'
 import TravelSky from '../TravelSky'
-import { HOLIDAYS, VISAS, CRUISES, FOREX, OFFERS, CAB_TYPES } from '../data'
+import { HOLIDAYS, VISAS, CRUISES, OFFERS, CAB_TYPES } from '../data'
 import { EXTRA_DESKS } from '../ExtraBar'
 import { useApp } from '../store'
 import { generateBuses, money, minutesToHm, prettyDate } from '../utils'
@@ -185,44 +185,6 @@ export function CabsPage() {
         </div>
       </section>
     </>
-  )
-}
-
-export function ForexPage() {
-  const { setSearch } = useApp()
-  useEffect(() => setSearch({ product: 'forex' }), [])
-  const [amt, setAmt] = useState(100)
-  const [code, setCode] = useState('USD')
-  const row = FOREX.find((r) => r.code === code)
-  return (
-    <section className="section">
-      <div className="container">
-        <h2>Prepaid <b>forex</b> card & notes</h2>
-        <div className="grid-2">
-          <div className="card">
-            <div className="form-grid">
-              <label>Currency
-                <select value={code} onChange={(e) => setCode(e.target.value)}>
-                  {FOREX.map((r) => <option key={r.code}>{r.code}</option>)}
-                </select>
-              </label>
-              <label>Amount
-                <input type="number" min="1" value={amt} onChange={(e) => setAmt(Number(e.target.value) || 0)} />
-              </label>
-            </div>
-            <p style={{ marginTop: 12 }}>You pay approximately <b>₹{Math.round(amt * (row?.sell || 0)).toLocaleString('en-IN')}</b> inclusive of demo service charge.</p>
-          </div>
-          <table className="table card">
-            <thead><tr><th>Currency</th><th>We buy</th><th>We sell</th></tr></thead>
-            <tbody>
-              {FOREX.map((r) => (
-                <tr key={r.code}><td>{r.code} · {r.name}</td><td>{r.buy}</td><td>{r.sell}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
   )
 }
 

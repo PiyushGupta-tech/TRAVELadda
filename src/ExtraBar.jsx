@@ -57,13 +57,6 @@ const Ico = {
       <path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8M4 13h16" />
     </svg>
   ),
-  forex: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3.5" y="7" width="14" height="10" rx="1.4" />
-      <path d="M6.5 17V19h14V9" />
-      <path d="M10.5 12h.01M7.5 12h6" />
-    </svg>
-  ),
 }
 
 export const EXTRA_SERVICES = [
@@ -76,7 +69,6 @@ export const EXTRA_SERVICES = [
   { id: 'irctc', label: 'IRCTC Agent', to: '/desk/irctc', icon: Ico.irctc },
   { id: 'mice', label: 'MICE', to: '/desk/mice', icon: Ico.mice },
   { id: 'corporate', label: 'Corporate', to: '/desk/corporate', icon: Ico.corporate },
-  { id: 'forex', label: 'Forex', to: '/forex', icon: Ico.forex },
 ]
 
 export const EXTRA_DESKS = {
@@ -102,7 +94,7 @@ export const EXTRA_DESKS = {
     kicker: 'Documents',
     title: 'Passport assistance',
     lead: 'Fresh issue, re-issue and Tatkaal-style document checklists before you book international tickets.',
-    points: ['Photo and document checklist', 'Name-as-on-passport matching at checkout', 'Walk-in help at AeroVista branches'],
+    points: ['Photo and document checklist', 'Name-as-on-passport matching at checkout', 'Walk-in help at Merchant branches'],
   },
   charters: {
     kicker: 'Groups',
@@ -132,7 +124,7 @@ export const EXTRA_DESKS = {
     kicker: 'Business',
     title: 'Corporate travel',
     lead: 'Policy-aware booking for SMEs and enterprises: fare caps, GST invoices and a single billing desk.',
-    points: ['Company profile and traveller roster', 'Monthly GST-ready statements', 'After-hours Aero chat for duty travellers'],
+    points: ['Company profile and traveller roster', 'Monthly GST-ready statements', 'After-hours Merchant chat for duty travellers'],
   },
 }
 
