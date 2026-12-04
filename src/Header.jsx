@@ -57,8 +57,8 @@ const PRODUCTS = [
 
 export function Logo() {
   return (
-    <NavLink to="/" className="logo" aria-label="Merchant 24/7 home">
-      <img src="/merchant-logo.png" alt="Merchant 24/7" />
+    <NavLink to="/" className="logo" aria-label="Travel adda home">
+      <img src={`${import.meta.env.BASE_URL}travel-adda-logo.svg`} alt="Travel adda" />
     </NavLink>
   )
 }
