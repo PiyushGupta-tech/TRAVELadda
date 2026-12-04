@@ -39,7 +39,7 @@ export function AboutPage() {
     <div className="info-page">
       <PageHero
         kicker="Our story"
-        title="About Merchant 24/7"
+        title="About Travel adda"
         lead="One calm travel website for the way India books — search once, compare clearly, checkout in minutes, manage everything after."
         crumbs={['About us']}
       />
@@ -50,7 +50,7 @@ export function AboutPage() {
               ['400+', 'Airlines to compare'],
               ['2,000+', 'Cities & stays'],
               ['7', 'Travel products'],
-              ['24×7', 'Merchant chat'],
+              ['24×7', 'Travel adda chat'],
             ].map(([n, l]) => (
               <article key={l} className="stat-card">
                 <b>{n}</b>
@@ -66,7 +66,7 @@ export function AboutPage() {
             <p className="info-kicker dark">Who we are</p>
             <h2 style={{ textAlign: 'left' }}>Travel that feels <b>sorted</b></h2>
             <p>
-              Merchant 24/7 is built for real trip planning: pick a route, weigh nonstop vs one-stop,
+              Travel adda is built for real trip planning: pick a route, weigh nonstop vs one-stop,
               add a hotel or visa, then hold a PNR before the fare moves. Domestic weekends and
               international long-hauls share the same search-to-ticket rhythm.
             </p>
@@ -103,7 +103,7 @@ export function AboutPage() {
               ['Faster compare', 'Filters for stops, airlines and price so the right flight rises to the top.'],
               ['One itinerary', 'Flights, hotels, visas, buses and cabs share the same booking trail.'],
               ['Honest checkout', 'UPI, cards and net banking — demo payments never leave your device.'],
-              ['Always reachable', 'Merchant chat on every page plus city desks across India and the Gulf.'],
+              ['Always reachable', 'Travel adda chat on every page plus city desks across India and the Gulf.'],
             ].map(([t, p]) => (
               <article key={t} className="value-card">
                 <h3>{t}</h3>
@@ -138,7 +138,7 @@ export function ContactPage() {
     if (!isEmail(form.email)) return setErr('Enter a valid email')
     if (!form.msg.trim()) return setErr('Tell us how we can help')
     setErr('')
-    notify('Message received. A Merchant desk will reply on this demo.')
+    notify('Message received. A Travel adda desk will reply on this demo.')
     setForm({ name: '', email: '', phone: '', city: 'Jaipur', msg: '' })
   }
   return (
@@ -225,7 +225,7 @@ export function ContactPage() {
 }
 
 const FAQ = [
-  { cat: 'Booking', q: 'How do I book a flight on Merchant 24/7?', a: 'On the home search, set From, To and dates, then Search. Filter by stops or airline, pick a fare, add travellers and seats, then pay. Your PNR shows on the e-ticket right away.' },
+  { cat: 'Booking', q: 'How do I book a flight on Travel adda?', a: 'On the home search, set From, To and dates, then Search. Filter by stops or airline, pick a fare, add travellers and seats, then pay. Your PNR shows on the e-ticket right away.' },
   { cat: 'Booking', q: 'Can I book round trip or multi-city?', a: 'Yes. Round trip locks outbound then return. Multi-city lets you add extra legs. Hotels, buses and cabs use the same checkout flow.' },
   { cat: 'Booking', q: 'What else can I book besides flights?', a: 'Hotels, holiday packages, visas, buses, cruises and airport cabs — all from the product tabs on the homepage.' },
   { cat: 'Payments', q: 'Which payments work here?', a: 'UPI, cards, net banking and wallet. This demo never charges a real account — card details stay on your device.' },
@@ -247,7 +247,7 @@ export function FaqPage() {
       <PageHero
         kicker="Help centre"
         title="FAQs"
-        lead="Straight answers about booking, payments, tickets and visas — written the way Merchant 24/7 actually works."
+        lead="Straight answers about booking, payments, tickets and visas — written the way Travel adda actually works."
         crumbs={['FAQs']}
       />
       <section className="section">
@@ -273,7 +273,7 @@ export function FaqPage() {
           </div>
           <div className="faq-help">
             <h3>Still need a hand?</h3>
-            <p>Merchant chat sits on every page — or write to a city desk.</p>
+            <p>Travel adda chat sits on every page — or write to a city desk.</p>
             <Link className="btn-primary" to="/contact">Branches / Contact</Link>
           </div>
         </div>
@@ -287,7 +287,7 @@ const LEGAL = [
     id: 'terms',
     label: 'Terms of use',
     blocks: [
-      ['Using Merchant 24/7', `Browse, compare and check out as a guest or registered traveller on ${COMPANY.site}. By using the site you agree to book responsibly and keep account details private on shared devices.`],
+      ['Using Travel adda', `Browse, compare and check out as a guest or registered traveller on ${COMPANY.site}. By using the site you agree to book responsibly and keep account details private on shared devices.`],
       ['Your account', 'You are responsible for the email and password you create. Logout from shared devices. Clearing browser storage removes demo bookings on that device.'],
       ['Bookings', 'A confirmed PNR here is a simulated ticket for demonstration. It cannot be used at an airport, hotel counter or embassy.'],
       ['Offers & coupons', 'Promo codes reduce the demo fare summary only when valid. Offers can change without notice on this showcase site.'],
@@ -309,7 +309,7 @@ const LEGAL = [
     blocks: [
       ['Brand', `${COMPANY.brand} is an independent travel booking experience. It is not affiliated with any airline, GDS, hotel chain or third-party OTA.`],
       ['Travel advice', 'Visa rules, baggage allowances and schedules on live carriers always prevail. Recheck official sources before you travel.'],
-      ['Liability', 'Because no live ticket is issued on this demo, Merchant 24/7 is not liable for missed flights, visa refusal or real-world fare changes.'],
+      ['Liability', 'Because no live ticket is issued on this demo, Travel adda is not liable for missed flights, visa refusal or real-world fare changes.'],
       ['Support', `For help with this website, call ${COMPANY.phone} or email ${COMPANY.email}.`],
     ],
   },

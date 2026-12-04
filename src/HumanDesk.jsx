@@ -84,7 +84,7 @@ export default function HumanDesk({ onBack }) {
   return (
     <div className="human">
       <div className="human-hero">
-        <button type="button" className="human-back" onClick={onBack} aria-label="Back to Merchant chat">←</button>
+        <button type="button" className="human-back" onClick={onBack} aria-label="Back to Travel adda chat">←</button>
         <div className="human-avatars">
           {AGENTS.map((a) => (
             <span key={a.name} style={{ '--tone': a.tone }} title={`${a.name} · ${a.role}`}>{a.name[0]}</span>

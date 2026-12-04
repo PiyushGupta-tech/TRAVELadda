@@ -1,5 +1,5 @@
 export const COMPANY = {
-  brand: 'Merchant 24/7',
+  brand: 'Travel adda',
   address: '525-526, 5th Floor-Mansarovar Plaza, Madhyam Marg, Mansarovar, Jaipur - 302020, Rajasthan',
   phone: '+91 78520-08821',
   phoneHref: 'tel:+917852008821',

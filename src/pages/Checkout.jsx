@@ -265,7 +265,7 @@ export default function Checkout() {
                 <select><option>HDFC Bank</option><option>ICICI Bank</option><option>SBI</option><option>Axis Bank</option></select>
               </label>
             )}
-            {pay === 'wallet' && <p>Pay with MerchantWallet balance (demo credit auto-applied).</p>}
+            {pay === 'wallet' && <p>Pay with Travel adda Wallet balance (demo credit auto-applied).</p>}
             {errors.pay && <p className="err">{errors.pay}</p>}
             <button className="btn-primary" type="button" style={{ marginTop: 16 }} onClick={payNow}>Pay {money(total, currency)}</button>
           </div>

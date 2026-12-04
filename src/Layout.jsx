@@ -12,14 +12,14 @@ const FAQ = [
   ['cancel', 'Open My Bookings, pick the ticket and tap Cancel. Flexi fares refund faster; Saver fares may keep a airline fee.'],
   ['visa', 'Start on the Visa tab, choose the country, upload passport + photo and pay. UAE tourist visas typically clear in 3–4 working days.'],
   ['baggage', 'Economy includes 7 kg cabin and 15 kg check-in on most domestic fares. International bags depend on the airline — it is printed on your e-ticket.'],
-  ['hello', 'Hi, I am Merchant, your travel desk. Ask me about flights, hotels, visas, offers or a booking.'],
+  ['hello', 'Hi, I am Travel adda, your travel desk. Ask me about flights, hotels, visas, offers or a booking.'],
 ]
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
   const [human, setHuman] = useState(false)
   const [text, setText] = useState('')
-  const [log, setLog] = useState([{ who: 'bot', text: 'Hi, I am Merchant. Search flights, hotels, visas and more — how can I help?' }])
+  const [log, setLog] = useState([{ who: 'bot', text: 'Hi, I am Travel adda. Search flights, hotels, visas and more — how can I help?' }])
   const send = (e) => {
     e.preventDefault()
     const q = text.trim()
@@ -37,13 +37,13 @@ export function ChatWidget() {
   return (
     <div className="chat">
       {open && (
-        <div className={`chat-box ${human ? 'is-human' : ''}`} role="dialog" aria-label="Merchant chat">
+        <div className={`chat-box ${human ? 'is-human' : ''}`} role="dialog" aria-label="Travel adda chat">
           {human ? (
             <HumanDesk onBack={() => setHuman(false)} />
           ) : (
             <>
               <header>
-                <span>Merchant · 24×7 assistant</span>
+                <span>Travel adda · 24×7 assistant</span>
                 <button type="button" className="chat-human-btn" onClick={() => setHuman(true)}>
                   <i /> Talk to a human
                 </button>

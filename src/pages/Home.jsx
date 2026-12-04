@@ -45,7 +45,7 @@ export default function Home() {
             </div>
             <div className="hero-gap__trust">
               <span>400+ airlines</span>
-              <span>24×7 Merchant desk</span>
+              <span>24×7 Travel adda desk</span>
               <span>IATA-style e-tickets</span>
               <span>★ 4.6 traveller rating</span>
             </div>
@@ -124,13 +124,13 @@ export default function Home() {
       <section className="section why-stage">
         <TravelSky />
         <div className="container why-stage__content">
-          <h2>Why book with <b>Merchant</b></h2>
+          <h2>Why book with <b>Travel adda</b></h2>
           <p className="lead">Faster search, clearer fares and a booking desk that stays with you after the PNR is issued.</p>
           <div className="why">
             {[
               ['⚡', 'Instant booking', 'Live inventory across 400+ airlines and 2,000+ cities with e-tickets in seconds.'],
               ['🎫', 'Manage trips', 'View PNRs, download tickets, add meals or cancel from My Bookings.'],
-              ['📡', 'Real-time updates', 'Fare alerts, gate-ready itineraries and 24×7 Merchant chat support.'],
+              ['📡', 'Real-time updates', 'Fare alerts, gate-ready itineraries and 24×7 Travel adda chat support.'],
               ['💎', 'Exclusive deals', 'Weekly coupon calendar plus student, senior and armed-forces fares.'],
             ].map(([icon, t, p]) => (
               <article key={t}>

@@ -94,7 +94,7 @@ export const EXTRA_DESKS = {
     kicker: 'Documents',
     title: 'Passport assistance',
     lead: 'Fresh issue, re-issue and Tatkaal-style document checklists before you book international tickets.',
-    points: ['Photo and document checklist', 'Name-as-on-passport matching at checkout', 'Walk-in help at Merchant branches'],
+    points: ['Photo and document checklist', 'Name-as-on-passport matching at checkout', 'Walk-in help at Travel adda branches'],
   },
   charters: {
     kicker: 'Groups',
@@ -124,7 +124,7 @@ export const EXTRA_DESKS = {
     kicker: 'Business',
     title: 'Corporate travel',
     lead: 'Policy-aware booking for SMEs and enterprises: fare caps, GST invoices and a single billing desk.',
-    points: ['Company profile and traveller roster', 'Monthly GST-ready statements', 'After-hours Merchant chat for duty travellers'],
+    points: ['Company profile and traveller roster', 'Monthly GST-ready statements', 'After-hours Travel adda chat for duty travellers'],
   },
 }
 

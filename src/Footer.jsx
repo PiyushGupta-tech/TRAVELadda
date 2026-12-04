@@ -7,18 +7,18 @@ import { Logo } from './Header'
 const TABS = [
   {
     id: 'why',
-    label: 'Why Merchant?',
-    body: 'Merchant 24/7 is your always-on travel desk for flights, hotels, holiday packages, visas, buses, cruises and cabs. Compare fares, lock seasonal offers, and manage every trip from one calm checkout — family holidays, last-minute hops or long-haul getaways.',
+    label: 'Why Travel adda?',
+    body: 'Travel adda is your always-on travel desk for flights, hotels, holiday packages, visas, buses, cruises and cabs. Compare fares, lock seasonal offers, and manage every trip from one calm checkout — family holidays, last-minute hops or long-haul getaways.',
   },
   {
     id: 'company',
     label: 'Company Information',
-    body: `Merchant 24/7 runs from ${COMPANY.address}. Call ${COMPANY.phone} or write to ${COMPANY.email}. We connect you with airlines, hotel partners and visa desks so pricing stays clear and confirmations land fast.`,
+    body: `Travel adda runs from ${COMPANY.address}. Call ${COMPANY.phone} or write to ${COMPANY.email}. We connect you with airlines, hotel partners and visa desks so pricing stays clear and confirmations land fast.`,
   },
   {
     id: 'app',
-    label: 'Merchant on Mobile',
-    body: 'Take Merchant 24/7 with you — search fares, hold PNRs, track trips and unlock app-style offers wherever you are. Built for the browser today; the same journey on iOS and Android when you are ready.',
+    label: 'Travel adda on Mobile',
+    body: 'Take Travel adda with you — search fares, hold PNRs, track trips and unlock app-style offers wherever you are. Built for the browser today; the same journey on iOS and Android when you are ready.',
   },
 ]
 
