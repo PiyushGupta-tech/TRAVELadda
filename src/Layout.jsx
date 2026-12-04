@@ -3,6 +3,9 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header'
 import Footer from './Footer'
 import { useApp } from './store'
+import HumanDesk from './HumanDesk'
+
+const HUMAN_RE = /\b(human|agent|person|executive|representative|callback|call me|talk to)\b/i
 
 const FAQ = [
   ['cheap flights', 'Use SWADES on Tuesdays or PARDES on Thursdays. Filter nonstop on the results page for the best time-to-price mix.'],
@@ -14,31 +17,48 @@ const FAQ = [
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false)
+  const [human, setHuman] = useState(false)
   const [text, setText] = useState('')
   const [log, setLog] = useState([{ who: 'bot', text: 'Hi, I am Merchant. Search flights, hotels, visas and more — how can I help?' }])
   const send = (e) => {
     e.preventDefault()
     const q = text.trim()
     if (!q) return
-    const hit = FAQ.find(([k]) => q.toLowerCase().includes(k))
-    const reply = hit ? hit[1] : 'I can help with bookings, offers (SWADES, PARDES, STAY75), visas and cancellations. Try asking about cheap flights or baggage.'
-    setLog((l) => [...l, { who: 'me', text: q }, { who: 'bot', text: reply }])
     setText('')
+    if (HUMAN_RE.test(q)) {
+      setLog((l) => [...l, { who: 'me', text: q }, { who: 'bot', text: 'Connecting you to a travel expert…' }])
+      setHuman(true)
+      return
+    }
+    const hit = FAQ.find(([k]) => q.toLowerCase().includes(k))
+    const reply = hit ? hit[1] : 'I can help with bookings, offers (SWADES, PARDES, STAY75), visas and cancellations. Try asking about cheap flights or baggage, or tap Talk to a human.'
+    setLog((l) => [...l, { who: 'me', text: q }, { who: 'bot', text: reply }])
   }
   return (
     <div className="chat">
       {open && (
-        <div className="chat-box" role="dialog" aria-label="Merchant chat">
-          <header>Merchant · 24×7 assistant</header>
-          <div className="chat-log">
-            {log.map((m, i) => (
-              <div key={i} className={`bubble ${m.who}`}>{m.text}</div>
-            ))}
-          </div>
-          <form onSubmit={send}>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a question" />
-            <button type="submit">Send</button>
-          </form>
+        <div className={`chat-box ${human ? 'is-human' : ''}`} role="dialog" aria-label="Merchant chat">
+          {human ? (
+            <HumanDesk onBack={() => setHuman(false)} />
+          ) : (
+            <>
+              <header>
+                <span>Merchant · 24×7 assistant</span>
+                <button type="button" className="chat-human-btn" onClick={() => setHuman(true)}>
+                  <i /> Talk to a human
+                </button>
+              </header>
+              <div className="chat-log">
+                {log.map((m, i) => (
+                  <div key={i} className={`bubble ${m.who}`}>{m.text}</div>
+                ))}
+              </div>
+              <form className="chat-input" onSubmit={send}>
+                <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a question" />
+                <button type="submit">Send</button>
+              </form>
+            </>
+          )}
         </div>
       )}
       <button className="chat-toggle" type="button" onClick={() => setOpen((v) => !v)}>
