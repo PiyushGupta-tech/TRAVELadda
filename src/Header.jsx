@@ -55,9 +55,19 @@ const PRODUCTS = [
   { id: 'cabs', label: 'Cabs', to: '/cabs' },
 ]
 
-export function Logo() {
+export function Logo({ onClick }) {
+  const { setSearch } = useApp()
   return (
-    <NavLink to="/" className="logo" aria-label="Travel adda home">
+    <NavLink
+      to="/"
+      className="logo"
+      aria-label="Travel adda home"
+      onClick={() => {
+        setSearch({ product: 'flights' })
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        onClick?.()
+      }}
+    >
       <img src={`${import.meta.env.BASE_URL}travel-adda-logo.svg`} alt="Travel adda" />
     </NavLink>
   )
@@ -156,7 +166,7 @@ export default function Header() {
       {open && (
         <div className="mobile-drawer" onClick={() => setOpen(false)}>
           <aside onClick={(e) => e.stopPropagation()}>
-            <Logo />
+            <Logo onClick={() => setOpen(false)} />
             {PRODUCTS.map((p) => (
               <a
                 key={p.id}
