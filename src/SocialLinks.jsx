@@ -4,12 +4,12 @@ const SOCIALS = [
   {
     id: 'instagram',
     label: 'Instagram',
-    href: 'https://www.instagram.com/merchant_247/',
+    href: 'https://www.instagram.com/traveladda/',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/merchant247/',
+    href: 'https://www.linkedin.com/company/traveladda/',
   },
   {
     id: 'facebook',

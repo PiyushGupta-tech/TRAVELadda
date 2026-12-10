@@ -66,6 +66,8 @@ export default function Footer() {
           </div>
           <div>
             <h4>Support</h4>
+            <p><Link to="/compare">Compare &amp; Budget tool</Link></p>
+            <p><Link to="/guides">Travel guides</Link></p>
             <p><Link to="/support">Travel advisory</Link></p>
             <p><Link to="/bookings">Manage booking</Link></p>
             <p><Link to="/offers">Offers</Link></p>

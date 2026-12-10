@@ -57,6 +57,9 @@ export function HotelResults() {
           <div className="sortbar">
             <button type="button" className={sort === 'price' ? 'on' : ''} onClick={() => setSort('price')}>Price</button>
             <button type="button" className={sort === 'rating' ? 'on' : ''} onClick={() => setSort('rating')}>Guest rating</button>
+            <Link className="btn-outline" style={{ marginLeft: 'auto', padding: '6px 12px', fontSize: 13 }} to={`/compare?tab=compare&mode=hotels&city=${encodeURIComponent(city)}`}>
+              ⚖️ Compare {city} hotels
+            </Link>
           </div>
           {loading && [1, 2, 3].map((i) => <div key={i} className="skeleton" />)}
           {!loading && shown.map((h) => (

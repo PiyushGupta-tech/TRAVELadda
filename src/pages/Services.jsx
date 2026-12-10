@@ -43,7 +43,13 @@ export function HolidaysPage() {
   return (
     <section className="section">
       <div className="container">
-        <h2>Holiday <b>packages</b></h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 16 }}>
+          <h2 style={{ margin: 0 }}>Holiday <b>packages</b></h2>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <Link className="btn-outline" to="/compare?tab=compare&mode=holidays">⚖️ Compare packages</Link>
+            <Link className="btn-primary" style={{ padding: '9px 14px', fontSize: 14 }} to="/compare?tab=budget">🧮 Budget calculator</Link>
+          </div>
+        </div>
         <div className="pack-row">
           {HOLIDAYS.map((h) => (
             <Link key={h.id} to={`/holidays/${h.id}`} className="pack">

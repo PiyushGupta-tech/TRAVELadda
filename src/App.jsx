@@ -8,6 +8,8 @@ import { HotelsHome, HotelResults, HotelDetails } from './pages/Hotels'
 import { VisaPage, HolidaysPage, HolidayDetails, BusPage, BusResults, CruisePage, CabsPage, OffersPage, ExtraDeskPage } from './pages/Services'
 import { LoginPage, AccountPage, BookingsPage, SupportPage } from './pages/Account'
 import { AboutPage, FaqPage, ContactPage, LegalPage } from './pages/Company'
+import ComparePage from './pages/Compare'
+import { GuidesPage, GuideDetailsPage } from './pages/Guides'
 
 export default function App() {
   return (
@@ -29,6 +31,9 @@ export default function App() {
             <Route path="/cabs" element={<CabsPage />} />
             <Route path="/desk/:slug" element={<ExtraDeskPage />} />
             <Route path="/offers" element={<OffersPage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/guides" element={<GuidesPage />} />
+            <Route path="/guides/:id" element={<GuideDetailsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/bookings" element={<BookingsPage />} />

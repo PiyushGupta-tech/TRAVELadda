@@ -1,4 +1,4 @@
-# Merchant 24/7
+# Travel adda
 
 A full-stack-feeling travel booking website inspired by modern Indian OTAs (layout and product mix similar to [Akbar Travels](https://www.akbartravels.com/in/?lan=en)). Original brand, original copy, simulated inventory — not affiliated with Akbar Travels.
 

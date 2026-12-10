@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import ExtraBar from '../ExtraBar'
 import SearchPanel from '../SearchPanel'
 import TravelSky from '../TravelSky'
-import { HOLIDAYS, OFFERS } from '../data'
+import { HOLIDAYS, OFFERS, TRAVEL_GUIDES } from '../data'
 import { money } from '../utils'
 import { useApp } from '../store'
 
@@ -105,7 +105,7 @@ export default function Home() {
             <Link className="view-all" to="/holidays">View all</Link>
           </div>
           <p className="lead">Flights, stays and experiences bundled — leave the logistics to us.</p>
-        <div className="pack-row">
+          <div className="pack-row">
             {HOLIDAYS.slice(0, 4).map((h) => (
               <Link key={h.id} to={`/holidays/${h.id}`} className="pack">
                 <img src={h.img} alt={h.title} />
@@ -116,6 +116,60 @@ export default function Home() {
                   <div className="price">{money(h.price, currency)} <small style={{ fontWeight: 500, color: '#777' }}>/ person</small></div>
                 </div>
               </Link>
+            ))}
+          </div>
+
+          <div className="planner-banner">
+            <div>
+              <span className="planner-banner__pill">Smart Trip Tools</span>
+              <h3>Can’t decide? Compare stays or estimate your exact trip budget</h3>
+              <p>Put 2–3 hotels or holiday packages side-by-side, or slide travellers &amp; nights to see a live cost breakdown.</p>
+            </div>
+            <div className="planner-banner__actions">
+              <Link className="btn-primary" to="/compare?tab=compare">⚖️ Compare 2–3 options</Link>
+              <Link className="planner-banner__ghost" to="/compare?tab=budget">🧮 Budget calculator</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#f6f8fc' }}>
+        <div className="container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+            <h2>Destination <b>travel guides</b></h2>
+            <Link className="view-all" to="/guides">View all guides</Link>
+          </div>
+          <p className="lead">Short insider playbooks — best time to visit, top 5 things to do, and interactive visa checklists.</p>
+          <div className="guide-grid">
+            {TRAVEL_GUIDES.slice(0, 3).map((g) => (
+              <article key={g.id} className="guide-card">
+                <Link to={`/guides/${g.id}`} className="guide-card__media">
+                  <img src={g.img} alt={g.title} />
+                  <span className="guide-card__cat">{g.category}</span>
+                  <span className="guide-card__time">{g.readTime}</span>
+                </Link>
+                <div className="guide-card__body">
+                  <div className="guide-card__meta">
+                    <span>📅 Best: <b>{g.bestTime.months}</b></span>
+                    <span className={`visa-pill ${g.visaChecklist.required ? 'req' : 'free'}`}>
+                      {g.visaChecklist.required ? '🛂 Visa needed' : '✓ Visa-free'}
+                    </span>
+                  </div>
+                  <h3><Link to={`/guides/${g.id}`}>{g.title}</Link></h3>
+                  <p className="guide-card__tag">{g.tagline}</p>
+                  <ul className="guide-card__preview">
+                    {g.top5.slice(0, 2).map((item) => (
+                      <li key={item.name}>• {item.name}</li>
+                    ))}
+                  </ul>
+                  <div className="guide-card__foot">
+                    <span>From <b>{money(g.dailyBudget.budget, currency)}</b>/day</span>
+                    <Link className="guide-card__cta" to={`/guides/${g.id}`}>
+                      Read guide →
+                    </Link>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
@@ -139,28 +193,6 @@ export default function Home() {
                 <p>{p}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="app-band">
-            <div>
-              <h2 style={{ textAlign: 'left', color: '#fff' }}>Travel like a pro — download & go</h2>
-              <ul>
-                <li>✓ Instant booking & PNR</li>
-                <li>✓ Manage every trip</li>
-                <li>✓ Exclusive app fares</li>
-                <li>✓ Live status updates</li>
-              </ul>
-              <p className="stars">★ 4.6/5 · 1.9M+ downloads</p>
-            </div>
-            <div>
-              <p>Scan the code in the live app listing — this demo runs in the browser.</p>
-              <div className="barcode" style={{ maxWidth: 180, marginTop: 12 }} />
-              <p style={{ marginTop: 8 }}>iOS | Android</p>
-            </div>
           </div>
         </div>
       </section>

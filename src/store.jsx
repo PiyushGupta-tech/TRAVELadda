@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { COUNTRIES, OFFERS } from './data'
 import { todayISO, addDays } from './utils'
 
-const KEY = 'merchant-store-v1'
+const KEY = 'traveladda-store-v1'
+const LEGACY_KEY = 'merchant-store-v1'
 
 const defaultSearch = {
   product: 'flights',
@@ -43,7 +44,8 @@ const defaultSearch = {
 
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || {}
+    const raw = localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY)
+    return JSON.parse(raw) || {}
   } catch {
     return {}
   }

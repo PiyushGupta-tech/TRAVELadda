@@ -98,6 +98,12 @@ export default function Header() {
             ))}
           </nav>
           <div className="header-right">
+            <button className="ghost-btn" type="button" onClick={() => nav('/compare')}>
+              Compare
+            </button>
+            <button className="ghost-btn" type="button" onClick={() => nav('/guides')}>
+              Guides
+            </button>
             <button className="ghost-btn" type="button" onClick={() => nav('/offers')}>
               Offers
             </button>
@@ -163,6 +169,8 @@ export default function Header() {
                 {p.label}
               </a>
             ))}
+            <a href="/compare" onClick={(e) => { e.preventDefault(); nav('/compare'); setOpen(false) }}>Compare &amp; Budget</a>
+            <a href="/guides" onClick={(e) => { e.preventDefault(); nav('/guides'); setOpen(false) }}>Travel Guides</a>
             <a href="/offers" onClick={(e) => { e.preventDefault(); nav('/offers'); setOpen(false) }}>Offers</a>
             <a href="/login" onClick={(e) => { e.preventDefault(); nav(user ? '/account' : '/login'); setOpen(false) }}>
               {user ? 'Account' : 'Login / Register'}
